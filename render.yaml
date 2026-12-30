@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: dialoguevoice-api
+    runtime: python
+    plan: free
+    buildCommand: python -m compileall server.py
+    startCommand: python server.py
+    healthCheckPath: /health
+    envVars:
+      - key: ENABLE_AZURE_F0
+        value: "no"
+      - key: AZURE_SPEECH_KEY
+        sync: false
+      - key: AZURE_SPEECH_REGION
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
